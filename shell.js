@@ -140,7 +140,7 @@
   }
 
   /* ---------- typing engine ---------- */
-  var BASE = 11; // ms per char at 1x
+  var BASE = 10; // ms per char at 1x
   function delayFor(ch) {
     var d = BASE * (0.6 + Math.random() * 0.9);
     if (ch === "\n") d += 40 + Math.random() * 40;
@@ -216,7 +216,8 @@
   $("skipBtn").addEventListener("click", function () {
     if (done) return;
     clearTimeout(timer);
-    for (var i = ci; i < chunks.length; i++) buffers[chunks[i].f] += chunks[i].code;
+    buffers[chunks[ci].f] += chunks[ci].code.slice(pos); // only the untyped remainder of the current chunk
+    for (var i = ci + 1; i < chunks.length; i++) buffers[chunks[i].f] += chunks[i].code;
     ci = chunks.length; pos = 0;
     activeFile = chunks[chunks.length - 1].f;
     switchFile(activeFile);
