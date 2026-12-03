@@ -83,6 +83,7 @@ document.querySelectorAll("[data-count]").forEach(function(el) {
     if (p < 1) requestAnimationFrame(step);
   }
   requestAnimationFrame(step);
+  setTimeout(function() { el.textContent = n; }, 1300);
 });
 
 var io = new IntersectionObserver(function(entries) {
