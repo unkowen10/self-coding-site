@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-Writing Site · a page that codes itself live</title>
+<meta name="description" content="Watch a website write its own real code, character by character, and build itself in front of you.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='9' y='9' width='14' height='14' rx='2' transform='rotate(45 16 16)' fill='%2346b7ff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="status-pill" id="statusPill"><span class="pulse-dot"></span><b id="statusPillText">LIVE BUILD</b></span>
+    <h1 class="title" id="siteTitle">this site is writing itself</h1>
+  </div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="speed" id="speedSeg">
+      <span class="seg-label" id="speedLabel">Speed</span>
+      <button data-speed="0.5">0.5×</button>
+      <button data-speed="1" class="on">1×</button>
+      <button data-speed="2">2×</button>
+      <button data-speed="4">4×</button>
+    </div>
+    <button class="cbtn" id="playBtn" aria-label="Pause">
+      <svg id="playIcon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+    </button>
+    <button class="cbtn" id="replayBtn" aria-label="Replay">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+    </button>
+    <button class="cbtn wide" id="skipBtn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8z"/><path d="M19 5v14"/></svg><span id="skipText">Skip to end</span></button>
+    <button class="cbtn accent hidden" id="openBtn"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4L11 13"/><path d="M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg><span id="openText">Open full page</span></button>
+    <button class="cbtn lang" id="langBtn">عربي</button>
+  </div>
+</header>
+
+<div class="mobiletabs" id="mobileTabs">
+  <button class="mtab on" data-pane="code" id="mtabCode">Code</button>
+  <button class="mtab" data-pane="live" id="mtabLive">Live<span class="changedot" id="changeDot"></span></button>
+</div>
+
+<main class="stage" id="stage">
+  <section class="pane editor-pane" id="editorPane">
+    <div class="winbar">
+      <span class="wdots"><i></i><i></i><i></i></span>
+      <div class="filetabs" id="fileTabs">
+        <button class="ftab on" data-file="html"><i class="fdot html"></i>index.html</button>
+        <button class="ftab" data-file="css"><i class="fdot css"></i>styles.css</button>
+        <button class="ftab" data-file="js"><i class="fdot js"></i>script.js</button>
+      </div>
+      <span class="filler"></span>
+    </div>
+    <div class="codewrap" id="codeWrap">
+      <pre class="code"><span class="ln" id="lineNums">1</span><code id="codeView" class="hljs"></code><span class="caret" id="caret"></span></pre>
+    </div>
+  </section>
+
+  <section class="pane preview-pane" id="previewPane">
+    <div class="winbar">
+      <span class="wdots"><i></i><i></i><i></i></span>
+      <span class="addrbar"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>localhost:3000</span>
+      <span class="filler"></span>
+      <span class="liveword" id="previewWord">preview</span>
+    </div>
+    <div class="viewport" id="viewport">
+      <iframe id="frame" title="live preview" sandbox="allow-scripts allow-same-origin"></iframe>
+      <div class="bootnote" id="bootNote"><span class="pulse-dot"></span><span id="bootText">waiting for the first keystroke</span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="statusbar">
+  <div class="progress"><div class="fill" id="progressFill"></div></div>
+  <span class="stext" id="statusText">warming up</span>
+  <span class="spct" id="statusPct">0%</span>
+</footer>
+
+<script src="vendor/highlight.min.js"></script>
+<script src="build.js"></script>
+<script src="shell.js"></script>
+</body>
+</html>
